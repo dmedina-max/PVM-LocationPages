@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>South Beach – Pura Vida Miami</title>
+<meta name="description" content="Pura Vida Miami in South Beach — fresh juices, smoothies, bowls, and breakfast all day. Steps from the ocean.">
+
+<!-- Open Graph -->
+<meta property="og:title" content="South Beach – Pura Vida Miami">
+<meta property="og:description" content="Pura Vida Miami in South Beach — fresh juices, smoothies, bowls, and breakfast all day. Steps from the ocean.">
+<meta property="og:type" content="restaurant.restaurant">
+
+<!-- Caveat for the "miami" script accent -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+
+<!-- LocalBusiness structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Pura Vida Miami – South Beach",
+  "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "[STREET ADDRESS]",
+    "addressLocality": "Miami Beach",
+    "addressRegion": "FL",
+    "postalCode": "33139",
+    "addressCountry": "US"
+  },
+  "telephone": "+1-[PHONE]",
+  "openingHours": ["Mo-Sa 07:00-22:00", "Su 07:00-21:00"],
+  "servesCuisine": ["Healthy", "Breakfast", "Smoothies", "Bowls"]
+}
+</script>
+
+<style>
+  /* ---------- Futura PT (brand family) ---------- */
+  @font-face {
+    font-family: "Futura PT";
+    src: url("assets/fonts/FuturaPTBook.otf") format("opentype");
+    font-weight: 400; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: "Futura PT";
+    src: url("assets/fonts/FuturaPTMedium.otf") format("opentype");
+    font-weight: 500; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: "Futura PT";
+    src: url("assets/fonts/FuturaPTDemi.otf") format("opentype");
+    font-weight: 600; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: "Futura PT";
+    src: url("assets/fonts/FuturaPTBold.otf") format("opentype");
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: "Futura PT";
+    src: url("assets/fonts/FuturaPTHeavy.otf") format("opentype");
+    font-weight: 800; font-style: normal; font-display: swap;
+  }
+
+  /* ---------- design tokens (Pura Vida Miami brand book) ---------- */
+  :root {
+    /* Brand palette — official */
+    --pvm-dark-blue:  #668DA6;   /* Pantone 5425 C — primary */
+    --pvm-dark-blue-h: #527A93;  /* primary hover (darker in-family) */
+    --pvm-blue:       #9DB9D5;   /* Pantone 644 C  — secondary */
+    --pvm-ice-blue:   #E6F5FD;   /* Pantone 9400 C — cool surface */
+    --pvm-beige:      #F9F3E8;   /* Pantone 9043 C — warm surface */
+    --pvm-charcoal:   #454546;   /* Pantone Cool Gray 11C — text */
+    --pvm-white:      #FFFFFF;
+    --pvm-success:    #1F6F4E;   /* "open now" status indicator */
+
+    /* Neutrals */
+    --pvm-muted:     #77736D;
+    --pvm-subtle:    #A8A29A;
+
+    /* Borders */
+    --border:        rgba(69, 69, 70, 0.10);
+    --border-strong: rgba(69, 69, 70, 0.25);
+
+    /* Type families */
+    --font-display: "Futura PT", "Futura", "Trebuchet MS", Helvetica, Arial, sans-serif;
+    --font-body:    "Futura PT", "Futura", "Trebuchet MS", Helvetica, Arial, sans-serif;
+    --font-script:  "Caveat", "Brush Script MT", cursive;
+
+    /* Tracking */
+    --tr-wide:  0.05em;
+    --tr-xwide: 0.14em;
+
+    /* Radii (per brand book) */
+    --r-md:    6px;       /* buttons */
+    --r-lg:    12px;
+    --r-xl:    20px;
+    --r-pill:  999px;
+
+    /* Shadows */
+    --shadow-sm:    0 2px 8px  rgba(69, 69, 70, 0.06);
+    --shadow-md:    0 6px 18px rgba(69, 69, 70, 0.08);
+    --shadow-lg:    0 16px 40px rgba(69, 69, 70, 0.10);
+    --shadow-brand: 0 10px 30px rgba(102, 141, 166, 0.18);
+
+    /* Motion */
+    --ease-out:    cubic-bezier(0.22, 0.61, 0.36, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --dur-fast:  220ms;
+    --dur-med:   360ms;
+    --dur-slow:  600ms;
+  }
+
+  /* ---------- reset & base ---------- */
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 120px; }
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-weight: 400;
+    color: var(--pvm-charcoal);
+    line-height: 1.6;
+    background: var(--pvm-white);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  a {
+    color: var(--pvm-dark-blue);
+    text-decoration: underline;
+    text-decoration-color: rgba(102, 141, 166, 0.4);
+    text-underline-offset: 3px;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+  a:hover { color: var(--pvm-dark-blue-h); text-decoration-color: var(--pvm-dark-blue-h); }
+  button { font: inherit; cursor: pointer; }
+
+  /* universal focus ring (WCAG 2.4.7) — brand color */
+  :focus { outline: none; }
+  :focus-visible {
+    outline: 3px solid var(--pvm-dark-blue);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* skip link (a11y) */
+  .skip-link {
+    position: absolute;
+    top: -48px; left: 8px;
+    background: var(--pvm-dark-blue);
+    color: var(--pvm-white);
+    padding: 12px 18px;
+    z-index: 1000;
+    border-radius: var(--r-md);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .skip-link:focus { top: 8px; color: var(--pvm-white); }
+
+  /* container */
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- cookie banner ---------- */
+  .cookie {
+    position: sticky; top: 0;
+    background: var(--pvm-charcoal);
+    color: var(--pvm-white);
+    z-index: 60;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .cookie-inner {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px;
+    padding: 12px 24px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .cookie p { margin: 0; flex: 1 1 320px; min-width: 0; }
+  .cookie a {
+    color: var(--pvm-ice-blue);
+    text-decoration-color: rgba(230, 245, 253, 0.45);
+  }
+  .cookie a:hover { color: var(--pvm-white); text-decoration-color: var(--pvm-white); }
+  .cookie-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .cookie-btn {
+    background: transparent;
+    color: var(--pvm-white);
+    border: 1.5px solid rgba(255, 255, 255, 0.5);
+    padding: 8px 16px;
+    border-radius: var(--r-md);
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    min-height: 36px;
+    transition: background var(--dur-fast) var(--ease-out),
+                color var(--dur-fast) var(--ease-out);
+  }
+  .cookie-btn.primary {
+    background: var(--pvm-white);
+    color: var(--pvm-charcoal);
+    border-color: var(--pvm-white);
+  }
+  .cookie-btn.tertiary {
+    border-color: transparent;
+    text-decoration: underline;
+    text-decoration-color: rgba(230, 245, 253, 0.45);
+    text-underline-offset: 3px;
+    padding-left: 8px; padding-right: 8px;
+  }
+  .cookie-btn:hover { background: rgba(255, 255, 255, 0.12); }
+  .cookie-btn.primary:hover { background: var(--pvm-ice-blue); color: var(--pvm-charcoal); }
+  .cookie[hidden] { display: none; }
+
+  /* ---------- top nav ---------- */
+  .topnav {
+    background: var(--pvm-ice-blue);
+    border-bottom: 1px solid rgba(102, 141, 166, 0.15);
+    position: sticky; top: 0; z-index: 50;
+    transition: border-color var(--dur-med) var(--ease-out);
+  }
+  .topnav.with-cookie { top: 56px; }
+  .topnav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px clamp(24px, 5vw, 80px);
+    gap: 24px;
+    max-width: 1670px;
+    margin: 0 auto;
+  }
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .logo img { height: 88px; width: auto; display: block; }
+  .nav-right {
+    display: flex; align-items: center; gap: 28px;
+    flex-wrap: nowrap;
+  }
+  .navlinks {
+    display: flex; gap: 22px;
+    list-style: none; padding: 0; margin: 0;
+    align-items: center;
+  }
+  .navlinks a {
+    font-family: var(--font-display);
+    color: #7B9DBA;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 8px 2px;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+  .navlinks a:hover, .navlinks a:focus-visible { color: var(--pvm-dark-blue); }
+  .navlinks a[aria-current="page"] {
+    color: #7B9DBA;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+  }
+  .nav-right .socials { display: flex; gap: 18px; }
+  .nav-right .socials a {
+    width: 26px; height: 26px;
+    display: inline-flex; align-items: center; justify-content: center;
+    color: #7B9DBA;
+    text-decoration: none;
+    transition: color var(--dur-fast) var(--ease-out),
+                opacity var(--dur-fast) var(--ease-out);
+  }
+  .nav-right .socials a:hover { color: var(--pvm-dark-blue); }
+  .nav-right .socials svg { width: 22px; height: 22px; display: block; }
+  .order-online {
+    background: #9DB9D5;
+    color: var(--pvm-white);
+    border: 0;
+    padding: 14px 30px;
+    border-radius: var(--r-pill);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    min-height: 44px;
+    display: inline-flex; align-items: center;
+    transition: background var(--dur-fast) var(--ease-out),
+                color var(--dur-fast) var(--ease-out),
+                transform var(--dur-fast) var(--ease-out);
+  }
+  .order-online:hover {
+    background: var(--pvm-dark-blue);
+    color: var(--pvm-white);
+    text-decoration: none;
+  }
+  .order-online:active { transform: translateY(1px); }
+  .hamburger {
+    display: none;
+    background: none;
+    border: 0;
+    padding: 8px;
+    min-height: 44px; min-width: 44px;
+    color: var(--pvm-charcoal);
+  }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative;
+    background: #F9F3E8;
+    overflow: hidden;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    min-height: 520px;
+  }
+  .hero-text {
+    padding: 72px clamp(32px, 5vw, 80px) 72px 0;
+    display: flex; flex-direction: column; justify-content: center;
+    max-width: 640px;
+    margin-left: auto;
+    width: 100%;
+  }
+  .eyebrow {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 13px;
+    color: var(--pvm-dark-blue);
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+  .hero h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.05;
+    margin: 0 0 12px;
+    color: var(--pvm-charcoal);
+    letter-spacing: -0.01em;
+  }
+  .hero-address {
+    font-family: var(--font-body);
+    color: var(--pvm-charcoal);
+    font-size: 14px;
+    margin: 0 0 28px;
+    line-height: 1.5;
+  }
+  .hero-address strong { font-weight: 600; }
+  .hero-ctas {
+    display: flex; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 14px 28px;
+    border-radius: var(--r-md);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid transparent;
+    min-height: 48px;
+    transition: background var(--dur-fast) var(--ease-out),
+                color var(--dur-fast) var(--ease-out),
+                border-color var(--dur-fast) var(--ease-out),
+                transform var(--dur-fast) var(--ease-out);
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary {
+    background: var(--pvm-dark-blue);
+    color: var(--pvm-white);
+    box-shadow: var(--shadow-brand);
+  }
+  .btn-primary:hover {
+    background: var(--pvm-dark-blue-h);
+    color: var(--pvm-white);
+    text-decoration: none;
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--pvm-dark-blue);
+    border-color: var(--pvm-dark-blue);
+  }
+  .btn-secondary:hover {
+    background: var(--pvm-dark-blue);
+    color: var(--pvm-white);
+    text-decoration: none;
+  }
+  .btn .arrow { display: inline-block; transition: transform 150ms var(--ease-out); }
+  .btn:hover .arrow { transform: translateX(3px); }
+
+  .reviews {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--pvm-muted);
+    font-size: 14px;
+  }
+  .reviews strong { font-weight: 600; color: var(--pvm-charcoal); }
+  .stars { color: #E8A82C; letter-spacing: 1px; font-size: 14px; }
+  .reviews a { color: var(--pvm-dark-blue); }
+
+  .hero-image {
+    position: relative;
+    min-height: 520px;
+    overflow: hidden;
+  }
+  .hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 65%;
+    display: block;
+    position: absolute;
+    inset: 0;
+  }
+  .hero-image::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(214, 230, 238, 0.45) 0%, rgba(214, 230, 238, 0) 18%);
+    pointer-events: none;
+  }
+  .placeholder-tag {
+    position: absolute; bottom: 14px; right: 14px;
+    background: rgba(69, 69, 70, 0.85);
+    color: var(--pvm-white);
+    padding: 6px 12px;
+    border-radius: var(--r-md);
+    font-family: var(--font-display);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    z-index: 1;
+  }
+
+  /* ---------- in-page sub-nav (sticky tabs) ---------- */
+  .subnav {
+    background: var(--pvm-white);
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 100px; z-index: 40;
+  }
+  .topnav.with-cookie ~ * .subnav,
+  .topnav.with-cookie + .subnav { /* not used; subnav is in main */ }
+  .subnav-inner {
+    display: flex;
+    gap: 4px;
+    padding: 10px 24px;
+    max-width: 1280px;
+    margin: 0 auto;
+    overflow-x: auto;
+  }
+  .subnav a {
+    display: inline-flex; align-items: center;
+    padding: 12px 20px;
+    min-height: 44px;
+    text-decoration: none;
+    color: var(--pvm-charcoal);
+    font-family: var(--font-display);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    border-radius: var(--r-pill);
+    white-space: nowrap;
+    transition: background var(--dur-fast) var(--ease-out),
+                color var(--dur-fast) var(--ease-out);
+  }
+  .subnav a:hover, .subnav a:focus-visible {
+    background: var(--pvm-beige);
+    color: var(--pvm-dark-blue);
+  }
+  .subnav a.active {
+    background: var(--pvm-ice-blue);
+    color: var(--pvm-dark-blue);
+  }
+
+  /* ---------- shared section heading ---------- */
+  .section { padding: 96px 0; }
+  .section-narrow { padding: 64px 0; }
+  h2.section-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 2rem;
+    line-height: 1.15;
+    letter-spacing: var(--tr-wide);
+    text-transform: uppercase;
+    margin: 0 0 32px;
+    color: var(--pvm-charcoal);
+  }
+  h3.subhead {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: var(--tr-wide);
+    text-transform: uppercase;
+    margin: 24px 0 8px;
+    color: var(--pvm-charcoal);
+  }
+
+  /* ---------- hours & contact ---------- */
+  .hc-grid {
+    display: grid; grid-template-columns: 1fr 1.1fr; gap: 32px; align-items: start;
+  }
+  .hc-card {
+    background: var(--pvm-ice-blue);
+    border-radius: var(--r-xl);
+    padding: 32px;
+  }
+  .hc-row {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .hc-row:last-child { border-bottom: 0; }
+  .hc-icon {
+    width: 40px; height: 40px; flex: 0 0 40px;
+    background: var(--pvm-white);
+    border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    color: var(--pvm-dark-blue);
+  }
+  .hc-label {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--pvm-muted);
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  .hc-value {
+    color: var(--pvm-charcoal);
+    font-family: var(--font-body);
+    font-size: 15px;
+  }
+  .hc-value a { color: var(--pvm-dark-blue); }
+  .placeholder {
+    background: rgba(102, 141, 166, 0.12);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-style: italic;
+    color: var(--pvm-dark-blue);
+    font-size: 13px;
+  }
+  .hours-list { margin: 0; padding: 0; list-style: none; }
+  .hours-list li {
+    display: flex; justify-content: space-between;
+    padding: 6px 0;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+  }
+  .hours-list .day { color: var(--pvm-muted); }
+  .open-now {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(31, 111, 78, 0.12);
+    color: var(--pvm-success);
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: var(--r-pill);
+    margin-bottom: 16px;
+  }
+  .open-now .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--pvm-success);
+  }
+
+  /* simulated map */
+  .map {
+    border-radius: var(--r-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    height: 100%;
+    min-height: 380px;
+    background:
+      linear-gradient(135deg, rgba(102, 141, 166, 0.10) 0%, rgba(157, 185, 213, 0.18) 100%),
+      repeating-linear-gradient(45deg, #DDE9ED 0 8px, var(--pvm-ice-blue) 8px 16px);
+    position: relative;
+  }
+  .map::before {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(90deg, transparent 0%, transparent 30%, rgba(102, 141, 166, 0.18) 30%, rgba(102, 141, 166, 0.18) 32%, transparent 32%),
+      linear-gradient(0deg, transparent 0%, transparent 55%, rgba(102, 141, 166, 0.18) 55%, rgba(102, 141, 166, 0.18) 57%, transparent 57%);
+  }
+  .map-pin {
+    position: absolute; top: 42%; left: 48%;
+    width: 32px; height: 40px;
+    background: var(--pvm-dark-blue);
+    clip-path: path("M16 0 C7 0 0 7 0 16 C0 27 16 40 16 40 C16 40 32 27 32 16 C32 7 25 0 16 0 Z");
+    box-shadow: 0 4px 12px rgba(38, 58, 77, 0.35);
+  }
+  .map-pin::after {
+    content: "";
+    position: absolute; top: 10px; left: 10px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--pvm-white);
+  }
+  .map-link {
+    position: absolute; bottom: 14px; right: 14px;
+    background: var(--pvm-white);
+    color: var(--pvm-dark-blue);
+    padding: 12px 18px;
+    border-radius: var(--r-md);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    box-shadow: var(--shadow-md);
+    min-height: 44px;
+    display: inline-flex; align-items: center;
+    transition: background var(--dur-fast) var(--ease-out),
+                color var(--dur-fast) var(--ease-out);
+  }
+  .map-link:hover { background: var(--pvm-dark-blue); color: var(--pvm-white); text-decoration: none; }
+
+  .quick-facts {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-top: 20px;
+  }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--pvm-white);
+    border: 1px solid var(--border);
+    color: var(--pvm-charcoal);
+    padding: 8px 14px;
+    border-radius: var(--r-pill);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  /* ---------- about ---------- */
+  .about { background: var(--pvm-ice-blue); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 48px; align-items: start; }
+  .about p {
+    color: var(--pvm-charcoal);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  .about details { margin-top: 8px; }
+  .about details summary {
+    cursor: pointer;
+    color: var(--pvm-dark-blue);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    list-style: none;
+    padding: 8px 0;
+  }
+  .about details summary::-webkit-details-marker { display: none; }
+  .about details summary::after { content: " ▾"; font-size: 14px; }
+  .about details[open] summary::after { content: " ▴"; }
+  .about details summary:hover { color: var(--pvm-dark-blue-h); }
+
+  /* ---------- catering banner ---------- */
+  .catering-card {
+    background: var(--pvm-beige);
+    border-radius: var(--r-xl);
+    padding: 36px;
+    display: grid;
+    grid-template-columns: 100px 1fr auto;
+    align-items: center;
+    gap: 28px;
+    box-shadow: var(--shadow-sm);
+  }
+  .catering-icon {
+    width: 80px; height: 80px;
+    background: var(--pvm-ice-blue);
+    border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    color: var(--pvm-dark-blue);
+  }
+  .catering-card h3 {
+    margin: 0 0 6px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: var(--tr-wide);
+    text-transform: uppercase;
+    color: var(--pvm-charcoal);
+  }
+  .catering-card p {
+    margin: 0;
+    color: var(--pvm-charcoal);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* ---------- menu ---------- */
+  .menu-filter {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 32px;
+    align-items: center;
+  }
+  .menu-filter > span {
+    font-family: var(--font-display);
+    font-size: 11px;
+    color: var(--pvm-muted);
+    margin-right: 8px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+  }
+  .filter-btn {
+    background: var(--pvm-white);
+    border: 1.5px solid var(--border);
+    color: var(--pvm-charcoal);
+    padding: 9px 18px;
+    border-radius: var(--r-pill);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    min-height: 36px;
+    transition: background var(--dur-fast) var(--ease-out),
+                color var(--dur-fast) var(--ease-out),
+                border-color var(--dur-fast) var(--ease-out);
+  }
+  .filter-btn:hover { border-color: var(--pvm-dark-blue); color: var(--pvm-dark-blue); }
+  .filter-btn[aria-pressed="true"] {
+    background: var(--pvm-charcoal);
+    color: var(--pvm-white);
+    border-color: var(--pvm-charcoal);
+  }
+
+  .menu-cluster + .menu-cluster { margin-top: 40px; }
+  .cluster-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: var(--tr-wide);
+    text-transform: uppercase;
+    color: var(--pvm-charcoal);
+    margin: 0 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .acc {
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    background: var(--pvm-white);
+  }
+  .acc + .acc { margin-top: 8px; }
+  .acc-btn {
+    width: 100%;
+    background: var(--pvm-white);
+    border: 0;
+    padding: 18px 22px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    text-align: left;
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--pvm-charcoal);
+    min-height: 56px;
+    transition: background var(--dur-fast) var(--ease-out);
+  }
+  .acc-btn:hover { background: #F1F5F7; }
+  .acc-btn .price-hint {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 13px;
+    color: var(--pvm-muted);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .acc-btn .chevron {
+    transition: transform var(--dur-med) var(--ease-out);
+    flex: 0 0 auto;
+    color: var(--pvm-charcoal);
+  }
+  .acc-btn[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+  .acc-panel {
+    padding: 0 22px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--dur-med) var(--ease-out),
+                padding var(--dur-med) var(--ease-out);
+    background: #EEF3F5;
+  }
+  .acc-panel.open { padding: 18px 22px 22px; max-height: 1200px; }
+  .acc-items { list-style: none; padding: 0; margin: 0; }
+  .acc-items li {
+    display: flex; justify-content: space-between; gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  .acc-items li:last-child { border-bottom: 0; }
+  .acc-items .name {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--pvm-charcoal);
+  }
+  .acc-items .desc {
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--pvm-muted);
+    margin-top: 4px;
+  }
+  .acc-items .price {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--pvm-charcoal);
+    white-space: nowrap;
+  }
+  .tag {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    padding: 3px 8px;
+    border-radius: var(--r-sm);
+    margin-left: 6px;
+    text-transform: uppercase;
+    vertical-align: 2px;
+  }
+  .tag.vg { background: #E5F2EA; color: var(--pvm-success); }
+  .tag.gf { background: #FFF4D6; color: #8B6914; }
+
+  /* ---------- FAQs ---------- */
+  .faqs { background: var(--pvm-ice-blue); }
+  .faq { border-bottom: 1px solid var(--border); }
+  .faq summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 20px 8px 20px 0;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: var(--tr-wide);
+    text-transform: uppercase;
+    color: var(--pvm-charcoal);
+    min-height: 56px;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: "+";
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--pvm-dark-blue);
+    transition: transform var(--dur-fast) var(--ease-out);
+    flex: 0 0 auto;
+  }
+  .faq[open] summary::after { content: "−"; }
+  .faq summary:hover { color: var(--pvm-dark-blue); }
+  .faq-body {
+    padding: 0 0 24px;
+    color: var(--pvm-charcoal);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* ---------- footer ---------- */
+  footer.site-footer {
+    background: var(--pvm-blue);
+    color: var(--pvm-white);
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  footer.site-footer a {
+    color: var(--pvm-white);
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.5);
+    text-underline-offset: 4px;
+  }
+  footer.site-footer a:hover {
+    color: var(--pvm-white);
+    text-decoration-color: var(--pvm-white);
+  }
+
+  .newsletter {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 80px;
+    padding: 0 24px;
+    position: relative;
+  }
+  .newsletter h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(22px, 2.6vw, 30px);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin: 0 0 16px;
+    color: var(--pvm-white);
+    line-height: 1.3;
+  }
+  .newsletter p {
+    margin: 0 0 24px;
+    font-family: var(--font-display);
+    color: var(--pvm-white);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1.6;
+  }
+  .newsletter form {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+  }
+  .newsletter label {
+    position: absolute;
+    left: -9999px;
+  }
+  .newsletter input {
+    flex: 1 1 280px;
+    min-width: 0;
+    padding: 14px 22px;
+    border-radius: 0;
+    border: 1px solid var(--pvm-white);
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pvm-dark-blue);
+    background: var(--pvm-white);
+    min-height: 48px;
+    transition: box-shadow var(--dur-fast) var(--ease-out);
+  }
+  .newsletter input::placeholder {
+    color: var(--pvm-blue);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-weight: 500;
+  }
+  .newsletter input:focus-visible {
+    outline: 3px solid var(--pvm-ice-blue);
+    outline-offset: 3px;
+  }
+  .newsletter button {
+    padding: 14px 32px;
+    border-radius: 0;
+    background: var(--pvm-ice-blue);
+    color: var(--pvm-dark-blue);
+    border: 1px solid var(--pvm-white);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    min-height: 48px;
+    transition: background var(--dur-fast) var(--ease-out),
+                transform var(--dur-fast) var(--ease-out);
+  }
+  .newsletter button:hover { background: var(--pvm-white); }
+  .newsletter button:active { transform: translateY(1px); }
+  .newsletter .privacy {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pvm-white);
+    margin-top: 18px;
+  }
+  .form-status {
+    margin-top: 14px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    min-height: 1.4em;
+    color: var(--pvm-white);
+    width: 100%;
+  }
+
+  .footer-cols {
+    padding: 0 clamp(24px, 5vw, 80px) 56px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    gap: 48px;
+    max-width: 1670px;
+    margin: 0 auto;
+    align-items: start;
+  }
+  .footer-cols h4 {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin: 0 0 20px;
+    color: var(--pvm-white);
+  }
+  .footer-cols ul { list-style: none; padding: 0; margin: 0; }
+  .footer-cols li { margin-bottom: 14px; }
+  .footer-cols li a {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .footer-logo {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+  }
+  .footer-logo img {
+    width: 140px;
+    height: 140px;
+    display: block;
+  }
+  .footer-bottom {
+    padding: 32px 24px 28px;
+    max-width: 1670px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--pvm-white);
+    position: relative;
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1080px) {
+    .navlinks, .nav-right .socials { display: none; }
+    .hamburger { display: inline-flex; }
+    .nav-right { gap: 12px; }
+    .order-online { padding: 10px 18px; font-size: 12px; letter-spacing: 0.14em; }
+    .hero-grid { grid-template-columns: 1fr; min-height: auto; }
+    .hero-image { order: -1; min-height: 240px; }
+    .hero-text { padding: 40px 24px; }
+    .hero h1 { font-size: clamp(28px, 6vw, 40px); }
+    .subnav { top: 73px; }
+    .hc-grid { grid-template-columns: 1fr; }
+    .map { min-height: 300px; }
+    .about-grid { grid-template-columns: 1fr; gap: 16px; }
+    .catering-card { grid-template-columns: 1fr; text-align: center; }
+    .catering-icon { margin: 0 auto; }
+    .footer-cols { grid-template-columns: 1fr 1fr; }
+    .section { padding: 64px 0; }
+    .section-narrow { padding: 48px 0; }
+    h2.section-title { font-size: clamp(22px, 4vw, 30px); }
+  }
+  @media (max-width: 520px) {
+    .hero-ctas { flex-direction: column; }
+    .hero-ctas .btn { width: 100%; }
+    .footer-cols { grid-template-columns: 1fr; }
+    .newsletter form { flex-direction: column; }
+    .newsletter input, .newsletter button { width: 100%; }
+    html { scroll-padding-top: 140px; }
+  }
+
+  /* respect reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<!-- ============== COOKIE BANNER ============== -->
+<div class="cookie" id="cookie" role="region" aria-label="Cookie preferences">
+  <div class="cookie-inner">
+    <p>We use cookies to enhance your browsing experience. <a href="#privacy">Privacy policy</a>.</p>
+    <div class="cookie-btns">
+      <button class="cookie-btn" id="cookie-decline" type="button">Decline all</button>
+      <button class="cookie-btn primary" id="cookie-accept" type="button">Accept all</button>
+      <button class="cookie-btn tertiary" type="button">Manage</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============== TOP NAV ============== -->
+<header class="topnav with-cookie" id="topnav">
+  <div class="topnav-inner">
+    <a href="/" class="logo" aria-label="Pura Vida Miami home">
+      <img src="assets/pvm-blue-circle.png" alt="Pura Vida Miami">
+    </a>
+    <div class="nav-right">
+      <nav aria-label="Primary">
+        <ul class="navlinks">
+          <li><a href="/our-menu">Menus</a></li>
+          <li><a href="/locations" aria-current="page">Locations</a></li>
+          <li><a href="/mobile-app">Rewards</a></li>
+          <li><a href="/catering">Catering</a></li>
+          <li><a href="/careers">Careers</a></li>
+          <li><a href="/our-mission">Our Mission</a></li>
+          <li><a href="https://shoppuravidamiami.com" target="_blank" rel="noopener">Shop</a></li>
+        </ul>
+      </nav>
+      <div class="socials" aria-label="Social media">
+        <a href="https://www.instagram.com/puravidamiami/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><circle cx="17.5" cy="6.5" r="0.7" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://www.facebook.com/PuraVidaMiami/" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l.5-3.5H14V7.7c0-1 .3-1.7 1.7-1.7H17V2.9C16.6 2.9 15.5 2.7 14.3 2.7c-2.5 0-4.3 1.5-4.3 4.3V10H7v3.5h3V22h4v-8.5z"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/@puravidamiami" target="_blank" rel="noopener" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.6 6.4a4.8 4.8 0 0 1-3.4-1.4 4.8 4.8 0 0 1-1.3-3.2H11.5v13.5a2.7 2.7 0 0 1-2.7 2.7 2.7 2.7 0 0 1-2.7-2.7 2.7 2.7 0 0 1 2.7-2.7c.3 0 .6 0 .9.1V9.4c-.3 0-.6-.1-.9-.1A6 6 0 0 0 2.8 15.3a6 6 0 0 0 6 5.9 6 6 0 0 0 5.9-5.9V8.7a7.9 7.9 0 0 0 4.9 1.7V7.1a5 5 0 0 1 0-.7z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/company/pura-vida-miami/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+      </div>
+      <a href="https://order.puravidamiami.com" target="_blank" rel="noopener" class="order-online">Order Online</a>
+      <button class="hamburger" aria-label="Open menu" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============== HERO ============== -->
+<section class="hero" aria-labelledby="loc-title">
+  <div class="hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow">Pura Vida Miami</p>
+      <h1 id="loc-title">701 Brickell</h1>
+      <p class="hero-address">
+        701 Brickell Ave · Miami, FL 33131
+      </p>
+      <div class="hero-ctas">
+        <a href="#order" class="btn btn-primary">Order Now <span class="arrow" aria-hidden="true">→</span></a>
+        <a href="#directions" class="btn btn-secondary">Get Directions</a>
+      </div>
+      <div class="reviews" aria-label="Customer rating">
+        <span class="stars" aria-hidden="true">★★★★★</span>
+        <span><strong>4.8</strong> · <a href="#">Read Google reviews</a></span>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="assets/hero-brickell.jpg" alt="Pura Vida 701 Brickell storefront with palm trees and outdoor seating">
+    </div>
+  </div>
+</section>
+
+<!-- ============== STICKY SUB-NAV ============== -->
+<nav class="subnav" aria-label="Page sections">
+  <div class="subnav-inner">
+    <a href="#store" class="active">Store</a>
+    <a href="#menu">Menu</a>
+    <a href="#faqs">FAQs</a>
+  </div>
+</nav>
+
+<!-- ============== HOURS & CONTACT ============== -->
+<section class="section" id="store" aria-labelledby="hc-title">
+  <div class="wrap">
+    <h2 class="section-title" id="hc-title">Hours &amp; Contact</h2>
+    <div class="hc-grid">
+      <div class="hc-card">
+        <span class="open-now"><span class="dot" aria-hidden="true"></span> Open now · until 10:00 PM</span>
+        <div class="hc-row">
+          <span class="hc-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <div>
+            <span class="hc-label">Address</span>
+            <span class="hc-value">701 Brickell Ave · Miami, FL 33131</span>
+          </div>
+        </div>
+        <div class="hc-row">
+          <span class="hc-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg>
+          </span>
+          <div>
+            <span class="hc-label">Phone</span>
+            <span class="hc-value"><a href="tel:"><span class="placeholder">[(305) 000-0000]</span></a></span>
+          </div>
+        </div>
+        <div class="hc-row">
+          <span class="hc-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </span>
+          <div style="flex:1;">
+            <span class="hc-label">Hours</span>
+            <ul class="hours-list" aria-label="Opening hours">
+              <li><span class="day">Mon – Sat</span><span>7:00 AM – 10:00 PM</span></li>
+              <li><span class="day">Sunday</span><span>7:00 AM – 9:00 PM</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="quick-facts">
+          <span class="chip">Outdoor seating</span>
+          <span class="chip">Walk-up window</span>
+          <span class="chip">Delivery: DoorDash · Uber Eats</span>
+          <span class="chip">Wheelchair accessible</span>
+        </div>
+      </div>
+      <div class="map" role="img" aria-label="Map of Pura Vida Miami South Beach location">
+        <div class="map-pin" aria-hidden="true"></div>
+        <a href="#" class="map-link" id="directions">Open in Google Maps →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== ABOUT THIS AREA ============== -->
+<section class="section about" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="about-grid">
+      <h2 class="section-title" id="about-title">About 701 Brickell</h2>
+      <div>
+        <p>Right on Brickell Avenue in the heart of Miami's financial district, Pura Vida Miami moves in step with one of the city's most dynamic neighborhoods. Office towers fill early, banking headquarters hum to life, and professionals flow between meetings, lunch breaks, and the next item on the calendar. It's a sharp, walkable stretch that defines urban Miami.</p>
+        <details>
+          <summary>Read more</summary>
+          <p>Inside, our space feels bright and airy, with comfortable seating and a calm, welcoming design that offers a true reset without slowing you down. It's an easy pause in the middle of a fast-paced day. Our menu is built for that rhythm. Grab the Perfect Egg Sandwich before a 9 am meeting, refuel with a Spicy Tuna Bowl or Pesto Chicken Sandwich at lunch, or stop in for specialty coffee, ceremonial grade matcha, cold pressed juices, wraps, protein-packed plates and bowls, and freshly baked goods, all made with love. Midday brings quick lunches, while after-work energy carries the neighborhood into the evening. Another day in paradise, where health is happiness.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== CATERING ============== -->
+<section class="section-narrow">
+  <div class="wrap">
+    <div class="catering-card">
+      <div class="catering-icon" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 22h20M3 22V12h18v10M7 12V8a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <div>
+        <h3>Pura Vida for your office, party, or event</h3>
+        <p>Smoothie bars, breakfast spreads, lunch platters, and bowls — built for crews of 10 to 200.</p>
+      </div>
+      <a href="#" class="btn btn-primary">Catering options</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============== MENU ============== -->
+<section class="section" id="menu" aria-labelledby="menu-title">
+  <div class="wrap">
+    <h2 class="section-title" id="menu-title">Our Menu</h2>
+
+    <div class="menu-filter" role="group" aria-label="Filter menu by dietary preference">
+      <span>Filter:</span>
+      <button class="filter-btn" type="button" aria-pressed="true" data-filter="all">All</button>
+      <button class="filter-btn" type="button" aria-pressed="false" data-filter="vg">Vegan</button>
+      <button class="filter-btn" type="button" aria-pressed="false" data-filter="gf">Gluten-free</button>
+      <button class="filter-btn" type="button" aria-pressed="false" data-filter="kids">Kids</button>
+    </div>
+
+    <!-- Cluster: Eat -->
+    <div class="menu-cluster">
+      <h3 class="cluster-title">Eat</h3>
+      <div class="acc">
+        <button class="acc-btn" type="button" aria-expanded="false" aria-controls="p-feat">
+          <span>Featured <span class="price-hint">· Chef picks · From $9.50</span></span>
+          <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="acc-panel" id="p-feat" role="region">
+          <ul class="acc-items">
+            <li><div><span class="name">South Beach Sunrise Bowl</span><span class="tag vg">Vegan</span><span class="tag gf">GF</span><div class="desc">Açaí, banana, granola, coconut, fresh berries.</div></div><span class="price">$12</span></li>
+            <li><div><span class="name">Avocado Toast</span><span class="tag vg">Vegan</span><div class="desc">Smashed avocado, microgreens, chili flake on sourdough.</div></div><span class="price">$10.50</span></li>
+            <li><div><span class="name">Pura Vida Wrap</span><div class="desc">Grilled chicken, quinoa, kale, lemon-tahini.</div></div><span class="price">$13</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="acc"><button class="acc-btn" type="button" aria-expanded="false" aria-controls="p-bf"><span>All Day Breakfast <span class="price-hint">· From $8</span></span><svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button><div class="acc-panel" id="p-bf"></div></div>
+      <div class="acc"><button class="acc-btn" type="button" aria-expanded="false" aria-controls="p-bowls"><span>Bowls <span class="price-hint">· Açaí, grain, protein · From $11</span></span><svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button><div class="acc-panel" id="p-bowls"></div></div>
+      <div class="acc"><button class="acc-btn" type="button" aria-expanded="false" aria-controls="p-plates"><span>Plates <span class="price-hint">· Hot &amp; cold · From $13</span></span><svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button><div class="acc-panel" id="p-plates"></div></div>
+      <div class="acc"><button class="acc-btn" type="button" aria-expanded="false" aria-controls="p-wraps"><span>Wraps &amp; Sandwiches</span><svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button><div class="acc-panel" id="p-wraps"></div></div>
+      <div class="acc"><button class="acc-btn" type="button" aria-expanded="false" aria-controls="p-salads"><span>Salads</span><svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button><div class="acc-panel" id="p-salads"></div></div>
+      <div class="acc"><button class="acc-btn" type="button" aria-expanded="false" aria-controls="p-snacks"><span>Snacks &amp; Bakery</span><svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button><div class="acc-panel" id="p-snacks"></div></div>
+      <div class="acc"><button class="acc-btn" type="button" aria-expanded="false" aria-controls="p-kids"><span>Gluten-Friendly Kids Menu <span class="price-hint">· Ages 12 &amp; under</span></span><svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button><div class="acc-panel" id="p-kids"></div></div>
+    </div>
+
+    <!-- Cluster: Drink -->
+    <div class="menu-cluster">
+      <h3 class="cluster-title">Drink</h3>
+      <div class="acc"><button class="acc-btn" type="button" aria-expanded="false" aria-controls="p-coffee"><span>Coffee &amp; Tea</span><svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button><div class="acc-panel" id="p-coffee"></div></div>
+      <div class="acc"><button class="acc-btn" type="button" aria-expanded="false" aria-controls="p-smooth"><span>Smoothies <span class="price-hint">· From $9</span></span><svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button><div class="acc-panel" id="p-smooth"></div></div>
+      <div class="acc"><button class="acc-btn" type="button" aria-expanded="false" aria-controls="p-juice"><span>Cold-Pressed Juices</span><svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button><div class="acc-panel" id="p-juice"></div></div>
+      <div class="acc"><button class="acc-btn" type="button" aria-expanded="false" aria-controls="p-bottle"><span>Bottled Drinks</span><svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button><div class="acc-panel" id="p-bottle"></div></div>
+    </div>
+
+    <!-- Cluster: Wellness -->
+    <div class="menu-cluster">
+      <h3 class="cluster-title">Wellness</h3>
+      <div class="acc"><button class="acc-btn" type="button" aria-expanded="false" aria-controls="p-shots"><span>Wellness Shots</span><svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button><div class="acc-panel" id="p-shots"></div></div>
+      <div class="acc"><button class="acc-btn" type="button" aria-expanded="false" aria-controls="p-cymb"><span>Cymbiotika</span><svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button><div class="acc-panel" id="p-cymb"></div></div>
+      <div class="acc"><button class="acc-btn" type="button" aria-expanded="false" aria-controls="p-gelato"><span>Gelato</span><svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button><div class="acc-panel" id="p-gelato"></div></div>
+    </div>
+
+    <!-- Cluster: Shop -->
+    <div class="menu-cluster">
+      <h3 class="cluster-title">Shop</h3>
+      <div class="acc"><button class="acc-btn" type="button" aria-expanded="false" aria-controls="p-mkt"><span>Market</span><svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button><div class="acc-panel" id="p-mkt"></div></div>
+      <div class="acc"><button class="acc-btn" type="button" aria-expanded="false" aria-controls="p-merch"><span>Merchandise</span><svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button><div class="acc-panel" id="p-merch"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== FAQs ============== -->
+<section class="section faqs" id="faqs" aria-labelledby="faq-title">
+  <div class="wrap" style="max-width: 880px;">
+    <h2 class="section-title" id="faq-title">Frequently Asked Questions</h2>
+
+    <details class="faq">
+      <summary>What makes Pura Vida 701 Brickell a good morning stop?</summary>
+      <div class="faq-body">Right on Brickell Avenue in the heart of Miami's financial district, we open early with cold-brew coffee, ceremonial-grade matcha, fresh smoothies, açaí bowls, and an all-day breakfast menu — perfect before a 9 am meeting or between calls.</div>
+    </details>
+    <details class="faq">
+      <summary>What should I order at Pura Vida 701 Brickell?</summary>
+      <div class="faq-body">Try the Perfect Egg Sandwich for breakfast, the Spicy Tuna Bowl or Pesto Chicken Sandwich at lunch, or one of our cold-pressed juices. Most regulars pair an açaí bowl with a wellness shot or grab an iced matcha for the afternoon push.</div>
+    </details>
+    <details class="faq">
+      <summary>Is Pura Vida 701 Brickell good for a quick working lunch?</summary>
+      <div class="faq-body">Yes — bright, airy, and walkable from any office on the Avenue. Order ahead through the app, grab a bowl, wrap, or sandwich, and be back at your desk in fifteen.</div>
+    </details>
+    <details class="faq">
+      <summary>What gluten-friendly options are on the menu?</summary>
+      <div class="faq-body">Our entire kids menu, all smoothies and juices, açaí bowls, most wraps (with a gluten-friendly tortilla), and many salads are gluten-friendly. Items are tagged "GF" on the menu and on the order screen.</div>
+    </details>
+    <details class="faq">
+      <summary>Does Pura Vida 701 Brickell cater for offices nearby?</summary>
+      <div class="faq-body">Yes — smoothie bars, breakfast spreads, lunch platters, and bowls for crews of 10 to 200. Most Brickell offices and banking headquarters are an easy drop-off.</div>
+    </details>
+    <details class="faq">
+      <summary>Do you offer specialty coffee and matcha?</summary>
+      <div class="faq-body">Yes — specialty coffee, ceremonial-grade matcha, cold-pressed juices, wellness shots, and freshly-baked goods are available all day, alongside our wraps, protein-packed plates, and bowls.</div>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<!-- ============== FOOTER ============== -->
+<footer class="site-footer">
+
+  <div class="newsletter">
+    <h2>Join Our Newsletter</h2>
+    <p>Sign up for exclusive promos, new menu drops, store openings &amp; more</p>
+    <form id="newsletter-form" novalidate>
+      <label for="email">Email address</label>
+      <input id="email" name="email" type="email" autocomplete="email" placeholder="Email Address" required aria-describedby="form-status">
+      <button type="submit">Sign Up</button>
+      <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+    </form>
+    <p class="privacy">We respect your privacy</p>
+  </div>
+
+  <div class="footer-cols">
+    <nav aria-label="About">
+      <h4>About Us</h4>
+      <ul>
+        <li><a href="/locations">Locations &amp; Hours</a></li>
+        <li><a href="/mobile-app">Rewards Program</a></li>
+        <li><a href="#">Nutrition</a></li>
+        <li><a href="#">Partnerships</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Support">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#faqs">FAQ</a></li>
+        <li><a href="#">Gift Cards</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Legal">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#policies">Policies</a></li>
+      </ul>
+    </nav>
+    <div class="footer-logo">
+      <img src="assets/pvm-white-circle.png" alt="Pura Vida Miami">
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    Pura Vida Miami 2026
+  </div>
+</footer>
+
+<script>
+  // --- Cookie banner persistence ---
+  const cookie = document.getElementById('cookie');
+  const topnav = document.getElementById('topnav');
+  function dismissCookie() {
+    cookie.hidden = true;
+    topnav.classList.remove('with-cookie');
+    try { localStorage.setItem('pv_cookie_choice', '1'); } catch(e) {}
+  }
+  document.getElementById('cookie-accept').addEventListener('click', dismissCookie);
+  document.getElementById('cookie-decline').addEventListener('click', dismissCookie);
+  try { if (localStorage.getItem('pv_cookie_choice')) dismissCookie(); } catch(e) {}
+
+  // --- Accordion (proper aria-expanded) ---
+  document.querySelectorAll('.acc-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      const id = btn.getAttribute('aria-controls');
+      const panel = document.getElementById(id);
+      if (panel) panel.classList.toggle('open', !expanded);
+    });
+  });
+
+  // --- Filter (toggle) ---
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.setAttribute('aria-pressed', 'false'));
+      btn.setAttribute('aria-pressed', 'true');
+    });
+  });
+
+  // --- Sub-nav active state on scroll ---
+  const sections = ['store','menu','faqs'].map(id => document.getElementById(id));
+  const subnavLinks = document.querySelectorAll('.subnav a');
+  function setActive() {
+    let active = 'store';
+    const y = window.scrollY + 200;
+    sections.forEach(s => { if (s && s.offsetTop <= y) active = s.id; });
+    subnavLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + active));
+  }
+  window.addEventListener('scroll', setActive, { passive: true });
+  setActive();
+
+  // --- Newsletter form ---
+  const form = document.getElementById('newsletter-form');
+  const status = document.getElementById('form-status');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const email = form.email.value.trim();
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      status.style.color = '#FFFFFF';
+      status.style.fontWeight = '600';
+      status.textContent = 'Please enter a valid email address.';
+      form.email.focus();
+      return;
+    }
+    status.style.color = '#E6F5FD';
+    status.style.fontWeight = '600';
+    status.textContent = 'Thank you for joining our community! xo';
+    form.reset();
+  });
+</script>
+
+</body>
+</html>
